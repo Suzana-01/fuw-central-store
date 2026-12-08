@@ -16,10 +16,12 @@ Including another URLconf
 """
 
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
 from inventory import views
 
 urlpatterns = [
+    path("", include("inventory.frontend_urls")),
+
     path("admin/", admin.site.urls),
     path(
         "fulfill/<int:req_id>/", views.fulfill_requisition, name="fulfill_requisition"
