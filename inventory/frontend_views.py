@@ -88,8 +88,8 @@ def create_requisition(request):
 def review_requisition(request, req_id, decision):
     if request.method != "POST":
         return redirect("store_requisitions")
-    if request.user.role not in ("StoreManager", "SysAdmin"):
-        return HttpResponseForbidden("Only authorised store management users can review requisitions.")
+    if not (request.user.is_superuser or "bursar" in (request.user.job_title or "").lower()):
+        return HttpResponseForbidden("Only the Bursar/Bursary-authorised approver can review requisitions.")
     req = get_object_or_404(Requisition, pk=req_id)
     if req.status != "Pending":
         messages.error(request, "Only pending requisitions can be reviewed.")
