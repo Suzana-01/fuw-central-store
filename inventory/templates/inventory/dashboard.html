@@ -1,0 +1,16 @@
+{% extends "inventory/base.html" %}{% block title %}Dashboard | FUW Central Store{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">OVERVIEW</p><h1>Dashboard</h1><p class="muted">A live overview of central store activity.</p></div><a class="btn primary" href="{% url 'store_requisition_new' %}">＋ New requisition</a></div>
+<div class="stats-grid">
+<div class="stat-card"><span>Total items</span><strong>{{ items_count }}</strong><small>Registered inventory items</small></div>
+<div class="stat-card"><span>Pending requisitions</span><strong>{{ pending_count }}</strong><small>Awaiting review</small></div>
+<div class="stat-card"><span>Departments</span><strong>{{ departments_count }}</strong><small>Registered departments</small></div>
+<div class="stat-card"><span>Suppliers</span><strong>{{ suppliers_count }}</strong><small>Registered suppliers</small></div>
+</div>
+<div class="content-grid">
+<section class="panel"><div class="panel-head"><div><h2>Low stock alert</h2><p>Items at or below their reorder level</p></div><a href="{% url 'store_inventory' %}">View inventory →</a></div>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Available</th><th>Reorder level</th></tr></thead><tbody>{% for item in low_stock %}<tr><td>{{ item.item_name }}</td><td><span class="status rejected">{{ item.current_stock }}</span></td><td>{{ item.reorder_level }}</td></tr>{% empty %}<tr><td colspan="3" class="empty">No low-stock items found.</td></tr>{% endfor %}</tbody></table></div></section>
+<section class="panel"><div class="panel-head"><div><h2>Recent requisitions</h2><p>Latest departmental requests</p></div><a href="{% url 'store_requisitions' %}">View all →</a></div>
+{% for req in recent_requisitions %}<div class="activity-row"><div><strong>REQ-{{ req.id }}</strong><small>{{ req.dept.dept_name }} · {{ req.requested_by.username }}</small></div><span class="status {{ req.status|lower }}">{{ req.status }}</span></div>{% empty %}<p class="empty pad">No requisitions recorded yet.</p>{% endfor %}</section></div>
+<section class="panel"><div class="panel-head"><div><h2>Recent stock movements</h2><p>Latest goods-in and goods-out transactions</p></div><a href="{% url 'store_ledger' %}">Open ledger →</a></div><div class="table-wrap"><table><thead><tr><th>Item</th><th>Type</th><th>Quantity</th><th>Reference</th><th>Date</th></tr></thead><tbody>{% for row in recent_transactions %}<tr><td>{{ row.item.item_name }}</td><td><span class="status {{ row.transaction_type|lower }}">{{ row.transaction_type }}</span></td><td>{{ row.quantity }}</td><td>{{ row.reference_id|default:"—" }}</td><td>{{ row.transaction_date|date:"d M Y, H:i" }}</td></tr>{% empty %}<tr><td colspan="5" class="empty">No stock movements yet.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}
