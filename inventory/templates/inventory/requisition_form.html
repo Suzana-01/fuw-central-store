@@ -1,0 +1,6 @@
+{% extends "inventory/base.html" %}{% block title %}New requisition | FUW Central Store{% endblock %}{% block content %}
+<div class="page-heading"><div><p class="eyebrow">DEPARTMENTAL REQUESTS</p><h1>New requisition</h1><p class="muted">Select a department and enter the quantities required.</p></div></div>
+<form method="post" class="panel form-panel">{% csrf_token %}<label>Department</label><select name="department" required><option value="">Choose department</option>{% for dept in departments %}<option value="{{ dept.id }}">{{ dept.dept_name }}</option>{% endfor %}</select>
+<h2>Requested items</h2><p class="muted">Add one or more items. Leave unused quantities at zero.</p>
+<div class="request-items">{% for item in items %}<div class="request-line"><label>{{ item.item_name }} <small>Available: {{ item.current_stock }} {{ item.unit_of_measure }}</small></label><input type="hidden" name="item" value="{{ item.id }}"><input type="number" min="0" name="quantity" value="0" aria-label="Quantity for {{ item.item_name }}"></div>{% empty %}<p class="empty">No items are registered yet.</p>{% endfor %}</div>
+<div class="form-actions"><a class="btn secondary" href="{% url 'store_requisitions' %}">Cancel</a><button class="btn primary">Submit requisition</button></div></form>{% endblock %}
