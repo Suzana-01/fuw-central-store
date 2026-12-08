@@ -21,7 +21,7 @@
       <a href="{% url 'store_ledger' %}">☷ <span>Stock ledger</span></a>
       <a href="{% url 'store_reports' %}">▥ <span>Reports</span></a>
     </nav>
-    <div class="sidebar-bottom"><span class="avatar">{{ user.username|first|upper }}</span><div><strong>{{ user.get_full_name|default:user.username }}</strong><small>{{ user.get_role_display }}</small></div><a class="logout" href="{% url 'store_logout' %}">↗</a></div>
+    <div class="sidebar-bottom"><span class="avatar">{{ user.username|first|upper }}</span><div><strong>{{ user.get_full_name|default:user.username }}</strong><small>{{ user.get_role_display }}</small></div><form method="post" action="{% url 'store_logout' %}">{% csrf_token %}<button class="logout" type="submit" aria-label="Sign out">↗</button></form></div>
   </aside>
   <main class="main-area">
     <header class="topbar"><div><span class="eyebrow">FEDERAL UNIVERSITY WUKARI</span><strong>Central Store MIS</strong></div><div class="top-user">{{ user.username }} <span class="avatar small-avatar">{{ user.username|first|upper }}</span></div></header>
