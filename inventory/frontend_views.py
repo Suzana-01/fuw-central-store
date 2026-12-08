@@ -51,7 +51,7 @@ def inventory_list(request):
 @login_required
 def requisitions_list(request):
     requisitions = Requisition.objects.select_related("dept", "requested_by").order_by("-req_date", "-id")
-    return render(request, "inventory/requisitions.html", {"requisitions": requisitions, "can_review": request.user.is_superuser or "bursar" in (request.user.job_title or "").lower()})
+    return render(request, "inventory/requisitions.html", {"requisitions": requisitions, "can_review": "bursar" in (request.user.job_title or "").lower()})
 
 
 @login_required
