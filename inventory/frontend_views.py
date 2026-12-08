@@ -3,7 +3,7 @@ from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm
-from django.db.models import Sum, Count
+from django.db.models import Sum, Count, F
 from django.http import HttpResponseForbidden
 from django.shortcuts import render, redirect, get_object_or_404
 from django.utils import timezone
@@ -145,5 +145,5 @@ def reports(request):
         "pending": Requisition.objects.filter(status="Pending").count(),
         "approved": Requisition.objects.filter(status="Approved").count(),
         "fulfilled": Requisition.objects.filter(status="Fulfilled").count(),
-        "low_stock": Item.objects.filter(current_stock__lte=models_f("reorder_level")).order_by("current_stock"),
+        "low_stock": Item.objects.filter(current_stock__lte=F("reorder_level")).annotate(shortfall=F("reorder_level") - F("current_stock")).order_by("current_stock"),
     })
